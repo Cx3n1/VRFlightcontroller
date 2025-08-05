@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bb6k3kl88o5j8"
+path="res://.godot/imported/craft_miner.obj-e0f986da30e0e46a02c89725d6c43d5c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/craft_miner.obj-e0f986da30e0e46a02c89725d6c43d5c.mesh"]
+
+source_file="res://OBJ format/craft_miner.obj"
+dest_files=["res://.godot/imported/craft_miner.obj-e0f986da30e0e46a02c89725d6c43d5c.mesh", "res://.godot/imported/craft_miner.obj-e0f986da30e0e46a02c89725d6c43d5c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

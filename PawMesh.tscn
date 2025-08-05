@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjwaj228fn7yb"]
+
+[ext_resource type="Script" uid="uid://cgblb24wxim5r" path="res://PawMesh.gd" id="1_umyon"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_umyon"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnpyo"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0.56034, 0.999577, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yk4ec"]
+
+[node name="Paw" type="Node3D" node_paths=PackedStringArray("hand_mesh")]
+script = ExtResource("1_umyon")
+default_color = Color(0, 0.560784, 1, 1)
+grip_color = Color(0.627451, 0, 0.211765, 1)
+hand_mesh = NodePath("HandMesh")
+
+[node name="HandMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.150051, 8.00112e-05, 0.0225671, -6.65123e-05, 0.182183, -2.76747e-06, -0.01704, -6.55188e-06, 0.198723, -0.021954, 0, 0)
+mesh = SubResource("SphereMesh_umyon")
+surface_material_override/0 = SubResource("StandardMaterial3D_tnpyo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.000725186, -0.0734498, 0, 0.0996393, 0.000534576, 0, 0, 0, 0.0715847, -0.0355988, -0.00430369, 0.00690791)
+mesh = SubResource("CapsuleMesh_yk4ec")
+skeleton = NodePath("../../root/@EditorNode@21306/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Node3D/Player/RigidBody3D/XROrigin3D/RightHand")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.00037444, -0.0584825, 0, 0.0514474, 0.000425642, 0, 0, 0, 0.0491001, -0.0333673, 0.0428213, -0.0329185)
+mesh = SubResource("CapsuleMesh_yk4ec")
+skeleton = NodePath("../../root/@EditorNode@21306/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Node3D/Player/RigidBody3D/XROrigin3D/RightHand")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.000374455, -0.0581088, 0, 0.0514495, 0.000422922, 0, 0, 0, 0.0491001, -0.03706, 0.00443554, -0.0571628)
+mesh = SubResource("CapsuleMesh_yk4ec")
+skeleton = NodePath("../../root/@EditorNode@21306/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Node3D/Player/RigidBody3D/XROrigin3D/RightHand")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.000374769, -0.0503732, 0, 0.0514926, 0.000366622, 0, 0, 0, 0.0491001, -0.0408313, -0.0380538, -0.0417264)
+mesh = SubResource("CapsuleMesh_yk4ec")
+skeleton = NodePath("../../root/@EditorNode@21306/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Node3D/Player/RigidBody3D/XROrigin3D/RightHand")

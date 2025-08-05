@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://gbydyu6qj6wn"
+path="res://.godot/imported/structure_diagonal.obj-f8904e27bdb0869f5b14d36bd313688e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/structure_diagonal.obj-f8904e27bdb0869f5b14d36bd313688e.mesh"]
+
+source_file="res://OBJ format/structure_diagonal.obj"
+dest_files=["res://.godot/imported/structure_diagonal.obj-f8904e27bdb0869f5b14d36bd313688e.mesh", "res://.godot/imported/structure_diagonal.obj-f8904e27bdb0869f5b14d36bd313688e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
