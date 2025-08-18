@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpqvd1v0mfchn"]
+
+[ext_resource type="Script" uid="uid://cskoodf1o58mb" path="res://SpringTest.gd" id="1_fboec"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_fboec"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jhbap"]
+size = Vector3(3.61914, 0.346191, 2.60461)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e02ls"]
+height = 0.589844
+
+[node name="Test3d" type="Node3D" node_paths=PackedStringArray("A", "B")]
+script = ExtResource("1_fboec")
+A = NodePath("Ship")
+B = NodePath("Ship/Leg")
+k = 6.0
+rest_len = 100.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.23631, 3.56535)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_fboec")
+
+[node name="Ship" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.84217e-14, 2.8207, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ship"]
+shape = SubResource("BoxShape3D_jhbap")
+debug_color = Color(0.972444, 0, 0.44431, 1)
+
+[node name="Leg" type="RigidBody3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.30926e-14, -1.41062, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ship/Leg"]
+shape = SubResource("CylinderShape3D_e02ls")
+debug_color = Color(0.341176, 0.498039, 0, 1)
+
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Ship"]
+transform = Transform3D(-1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0, 1, -2.84217e-14, -0.70004, 0)
+node_a = NodePath("..")
+node_b = NodePath("../Leg")
+linear_limit_x/enabled = false
+linear_limit_y/enabled = false
+linear_limit_z/enabled = false
+linear_spring_y/enabled = true
+linear_spring_y/stiffness = 6.0
+linear_spring_y/damping = 3.0
+linear_spring_y/equilibrium_point = 2.0

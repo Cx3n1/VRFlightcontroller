@@ -1,0 +1,197 @@
+[gd_scene load_steps=19 format=3 uid="uid://dqicvju22efj7"]
+
+[ext_resource type="Script" uid="uid://bmpkb8mi1itss" path="res://CharacterController.gd" id="1_tdg3f"]
+[ext_resource type="PackedScene" uid="uid://bbvciliw3xnf6" path="res://black_out.tscn" id="2_5ncpa"]
+[ext_resource type="AudioStream" uid="uid://dsbfbujosjvyk" path="res://thrusterFire_000.ogg" id="2_dtqjt"]
+[ext_resource type="ArrayMesh" uid="uid://kqdn2uw884mg" path="res://Spacecraft_v1.obj" id="3_5ncpa"]
+[ext_resource type="Script" uid="uid://d3e7sw4t17tsm" path="res://right_hand.gd" id="4_wi0c6"]
+[ext_resource type="PackedScene" uid="uid://b727qsjpf5eu7" path="res://2DMvoementIndicator.tscn" id="5_5ncpa"]
+[ext_resource type="PackedScene" uid="uid://bjwaj228fn7yb" path="res://PawMesh.tscn" id="5_hp6x6"]
+[ext_resource type="Texture2D" uid="uid://bhsv170dkcil3" path="res://PrototypeTextures/Green/texture_01.png" id="6_3tkgg"]
+[ext_resource type="PackedScene" uid="uid://c5owtokxbqx30" path="res://NavBall.tscn" id="9_wi0c6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pio1w"]
+absorbent = true
+
+[sub_resource type="Curve" id="Curve_dtqjt"]
+_data = [Vector2(0, 0.00243413), 0.0, 0.340923, 0, 0, Vector2(0.621581, 1), 0.0835792, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_5ncpa"]
+_data = [Vector2(0.203647, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 3.53652, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_wi0c6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.0351, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lvv5b"]
+size = Vector3(3.48889, 1.66567, 4.1239)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yk4ec"]
+radius = 0.0758265
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tnpyo"]
+radius = 0.0697926
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvv5b"]
+albedo_texture = ExtResource("6_3tkgg")
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nq3xc"]
+radius = 0.03
+height = 0.06
+
+[node name="RigidBody3D" type="RigidBody3D" node_paths=PackedStringArray("camera", "xr_origin", "leftController", "rightController", "speedLabel", "thrusted_sound", "rotation_sound", "blackout", "speed_indicator", "landing_ray")]
+transform = Transform3D(0.99978, 0, 0, 0, 0.99978, 0, 0, 0, 0.99978, 0, 0, 0)
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_pio1w")
+gravity_scale = 0.5
+linear_damp = 4.0
+angular_damp = 5.0
+script = ExtResource("1_tdg3f")
+speed_curve = SubResource("Curve_dtqjt")
+rotation_speed = 100.0
+rotation_curve = SubResource("Curve_5ncpa")
+camera = NodePath("XROrigin3D/XRCamera3D")
+xr_origin = NodePath("XROrigin3D")
+leftController = NodePath("XROrigin3D/LeftHand")
+rightController = NodePath("XROrigin3D/RightHand")
+speedLabel = NodePath("SpeedLabel")
+thrusted_sound = NodePath("Thruster")
+rotation_sound = NodePath("AudioStreamPlayer3D")
+blackout = NodePath("BlackOut")
+speed_indicator = NodePath("2dMvoementIndicator")
+landing_ray = NodePath("RayCast3D")
+shock_absorbtion_curve = SubResource("Curve_wi0c6")
+
+[node name="BlackOut" parent="." instance=ExtResource("2_5ncpa")]
+
+[node name="Thruster" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(-1.0002, 0, -0.00565618, 0, 1.00022, 0, 0.00565618, 0, -1.0002, -0.0408636, -0.696098, 3.65848)
+stream = ExtResource("2_dtqjt")
+attenuation_model = 2
+max_db = 6.0
+pitch_scale = 1.5
+autoplay = true
+emission_angle_enabled = true
+emission_angle_degrees = 61.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, 0, 1.46482)
+volume_db = -15.0
+autoplay = true
+emission_angle_degrees = 52.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.999974, -0.00727797, 0, 0.00727797, 0.999974, 0.0286255, -0.571376, 1.56334)
+shape = SubResource("BoxShape3D_lvv5b")
+
+[node name="SpacecraftV1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-3, 0, -4.52987e-07, 0, 3, 0, 4.52987e-07, 0, -3, 0, -1.71442, -0.157861)
+mesh = ExtResource("3_5ncpa")
+
+[node name="2dMvoementIndicator" parent="." instance=ExtResource("5_5ncpa")]
+transform = Transform3D(0.892068, -0.168429, 0.419341, 0.0248049, 0.944798, 0.326712, -0.451221, -0.281047, 0.847002, -0.318632, -0.719879, -0.82446)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, 0, 0)
+fov = 90.0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D"]
+transform = Transform3D(0.99978, 0, 0, 0, 0.99978, 0, 0, 0, 0.99978, 0, -0.0125508, -0.0161996)
+current = true
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("paw", "grab_area", "collision_area", "indicator")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.85, -0.5)
+tracker = &"left_hand"
+script = ExtResource("4_wi0c6")
+paw = NodePath("Paw")
+grab_area = NodePath("HandGrabArea")
+collision_area = NodePath("HandCollider")
+indicator = NodePath("MeshInstance3D2")
+
+[node name="Paw" parent="XROrigin3D/LeftHand" instance=ExtResource("5_hp6x6")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0259627, 0, 0.0309587)
+
+[node name="HandCollider" type="Area3D" parent="XROrigin3D/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.00903472)
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/HandCollider"]
+shape = SubResource("SphereShape3D_yk4ec")
+debug_color = Color(0.718915, 0, 0.18174, 1)
+
+[node name="HandGrabArea" type="Area3D" parent="XROrigin3D/LeftHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0201774, 0, 0)
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/LeftHand/HandGrabArea"]
+shape = SubResource("SphereShape3D_tnpyo")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="XROrigin3D/LeftHand"]
+material_overlay = SubResource("StandardMaterial3D_lvv5b")
+mesh = SubResource("SphereMesh_nq3xc")
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("paw", "grab_area", "collision_area", "indicator")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.85, -0.5)
+tracker = &"right_hand"
+script = ExtResource("4_wi0c6")
+paw = NodePath("Paw")
+grab_area = NodePath("HandGrabArea")
+collision_area = NodePath("HandCollider")
+max_distance = 0.5
+displacement_refresh_rate = 30
+indicator = NodePath("../MeshInstance3D")
+
+[node name="Paw" parent="XROrigin3D/RightHand" instance=ExtResource("5_hp6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0323008)
+
+[node name="HandGrabArea" type="Area3D" parent="XROrigin3D/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0687894, 0, 0)
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/HandGrabArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0317503, 0.0180448, -0.0153003)
+shape = SubResource("SphereShape3D_tnpyo")
+
+[node name="HandCollider" type="Area3D" parent="XROrigin3D/RightHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00632191, 0, 0.0161208)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/RightHand/HandCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0199721, 0, 0)
+shape = SubResource("SphereShape3D_yk4ec")
+debug_color = Color(0.718915, 0, 0.18174, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+material_overlay = SubResource("StandardMaterial3D_lvv5b")
+mesh = SubResource("SphereMesh_nq3xc")
+skeleton = NodePath("../RightHand")
+
+[node name="SpeedLabel" type="Label3D" parent="."]
+transform = Transform3D(0.915361, 0.139675, -0.377632, 0, 0.937901, 0.346903, 0.402635, -0.317541, 0.858518, 0.277662, -0.744416, -0.837455)
+modulate = Color(0, 0.754307, 0.318205, 1)
+text = "SPD"
+
+[node name="NavBall" parent="." instance=ExtResource("9_wi0c6")]
+transform = Transform3D(1.00022, 0, 0, 0, 0.830886, 0.556839, 0, -0.556839, 0.830886, 0.00634312, -0.834567, -0.703236)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.94727, 0)
+target_position = Vector3(0, -3, 0)
+hit_back_faces = false
+collide_with_areas = true
+debug_shape_custom_color = Color(1, 0, 0, 1)

@@ -7,11 +7,11 @@ class_name Paw extends Node3D
 
 
 func _ready():
-    ungrip()
+	ungrip()
 
 
 func grip():
-    (hand_mesh.get_surface_override_material(0) as StandardMaterial3D).albedo_color = grip_color
+	(hand_mesh.get_surface_override_material(0) as StandardMaterial3D).albedo_color = grip_color
 
 func ungrip():
-    (hand_mesh.get_surface_override_material(0) as StandardMaterial3D).albedo_color = default_color
+	(hand_mesh.get_surface_override_material(0) as StandardMaterial3D).albedo_color = default_color

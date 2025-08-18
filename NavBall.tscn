@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5owtokxbqx30"]
+
+[ext_resource type="Script" uid="uid://dqh6k58gmq2q3" path="res://NavBall.gd" id="1_k8s2k"]
+[ext_resource type="Texture2D" uid="uid://bpnypo8r6u3ff" path="res://addons/nightmode.png" id="2_k8s2k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qwxv"]
+albedo_texture = ExtResource("2_k8s2k")
+uv1_offset = Vector3(-0.5, 0, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7v5x3"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uphvm"]
+albedo_color = Color(1.2153e-06, 0.508368, 0.00425572, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_j1br2"]
+size = Vector3(0.025, 0.015, 0.002)
+
+[node name="NavBall" type="Node3D" node_paths=PackedStringArray("ball")]
+script = ExtResource("1_k8s2k")
+ball = NodePath("Ball")
+
+[node name="Ball" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ball"]
+material_override = SubResource("StandardMaterial3D_8qwxv")
+mesh = SubResource("SphereMesh_7v5x3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00877128, 0.0533833)
+material_override = SubResource("StandardMaterial3D_uphvm")
+mesh = SubResource("PrismMesh_j1br2")

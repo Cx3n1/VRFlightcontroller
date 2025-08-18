@@ -1,0 +1,242 @@
+[gd_scene load_steps=19 format=3 uid="uid://bcu564qkmq6es"]
+
+[ext_resource type="Script" uid="uid://b58ah0dt6y561" path="res://DirectionIndicator.gd" id="1_glqxw"]
+[ext_resource type="Shader" uid="uid://b4e2tawwuoxq8" path="res://EmissionTexture.gdshader" id="2_r8edw"]
+
+[sub_resource type="Curve" id="Curve_a202f"]
+_data = [Vector2(0, 0), 0.0, 2.65263, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_hp6x6"]
+size = Vector3(0.02, 0.025, 0.01)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_noarx"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("2_r8edw")
+shader_parameter/make_transparent = true
+shader_parameter/transparency_amount = 0.0
+shader_parameter/object_color = Color(1, 0.788235, 0.152941, 1)
+shader_parameter/emission_color = Color(0.924291, 0.272008, 0, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_3tkgg"]
+size = Vector3(0.03, 0.025, 0.01)
+
+[sub_resource type="Shader" id="Shader_a0tk4"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_back; 
+
+// Transparency controls
+uniform bool make_transparent = false;
+uniform float transparency_amount : hint_range(0.0, 1.0) = 0.5;
+
+// Object color
+uniform vec4 object_color : source_color = vec4(1.0, 0.5, 0.0, 1.0); // Orange
+
+// Emission controls
+uniform vec3 emission_color : source_color = vec3(1.0, 0.0, 0.0); // Red glow
+uniform float emission_strength : hint_range(0.0, 10.0) = 1.0;
+
+void fragment() {
+    // Normal lighting + GI
+    ALBEDO = object_color.rgb;
+
+    // Transparency
+    ALPHA = make_transparent ? transparency_amount : 1.0;
+
+    // Emission
+    EMISSION = emission_color * emission_strength;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3fl7"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_a0tk4")
+shader_parameter/make_transparent = true
+shader_parameter/transparency_amount = 0.0
+shader_parameter/object_color = Color(1, 0.788235, 0.152941, 1)
+shader_parameter/emission_color = Color(0.924291, 0.272008, 0, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_l6ohk"]
+size = Vector3(0.04, 0.025, 0.01)
+
+[sub_resource type="Shader" id="Shader_jka67"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_back; 
+
+// Transparency controls
+uniform bool make_transparent = false;
+uniform float transparency_amount : hint_range(0.0, 1.0) = 0.5;
+
+// Object color
+uniform vec4 object_color : source_color = vec4(1.0, 0.5, 0.0, 1.0); // Orange
+
+// Emission controls
+uniform vec3 emission_color : source_color = vec3(1.0, 0.0, 0.0); // Red glow
+uniform float emission_strength : hint_range(0.0, 10.0) = 1.0;
+
+void fragment() {
+    // Normal lighting + GI
+    ALBEDO = object_color.rgb;
+
+    // Transparency
+    ALPHA = make_transparent ? transparency_amount : 1.0;
+
+    // Emission
+    EMISSION = emission_color * emission_strength;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5arm"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_jka67")
+shader_parameter/make_transparent = true
+shader_parameter/transparency_amount = 0.0
+shader_parameter/object_color = Color(1, 0.788235, 0.152941, 1)
+shader_parameter/emission_color = Color(0.924291, 0.272008, 0, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+size = Vector3(0.05, 0.025, 0.01)
+
+[sub_resource type="Shader" id="Shader_wc5p8"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_back; 
+
+// Transparency controls
+uniform bool make_transparent = false;
+uniform float transparency_amount : hint_range(0.0, 1.0) = 0.5;
+
+// Object color
+uniform vec4 object_color : source_color = vec4(1.0, 0.5, 0.0, 1.0); // Orange
+
+// Emission controls
+uniform vec3 emission_color : source_color = vec3(1.0, 0.0, 0.0); // Red glow
+uniform float emission_strength : hint_range(0.0, 10.0) = 1.0;
+
+void fragment() {
+    // Normal lighting + GI
+    ALBEDO = object_color.rgb;
+
+    // Transparency
+    ALPHA = make_transparent ? transparency_amount : 1.0;
+
+    // Emission
+    EMISSION = emission_color * emission_strength;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsk3o"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_wc5p8")
+shader_parameter/make_transparent = true
+shader_parameter/transparency_amount = 0.0
+shader_parameter/object_color = Color(1, 0.788235, 0.152941, 1)
+shader_parameter/emission_color = Color(0.924291, 0.272008, 0, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_oudfo"]
+size = Vector3(0.06, 0.025, 0.01)
+
+[sub_resource type="Shader" id="Shader_4arys"]
+resource_local_to_scene = true
+code = "shader_type spatial;
+render_mode blend_mix, cull_back; 
+
+// Transparency controls
+uniform bool make_transparent = false;
+uniform float transparency_amount : hint_range(0.0, 1.0) = 0.5;
+
+// Object color
+uniform vec4 object_color : source_color = vec4(1.0, 0.5, 0.0, 1.0); // Orange
+
+// Emission controls
+uniform vec3 emission_color : source_color = vec3(1.0, 0.0, 0.0); // Red glow
+uniform float emission_strength : hint_range(0.0, 10.0) = 1.0;
+
+void fragment() {
+    // Normal lighting + GI
+    ALBEDO = object_color.rgb;
+
+    // Transparency
+    ALPHA = make_transparent ? transparency_amount : 1.0;
+
+    // Emission
+    EMISSION = emission_color * emission_strength;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6iypd"]
+resource_local_to_scene = true
+render_priority = 1
+shader = SubResource("Shader_4arys")
+shader_parameter/make_transparent = true
+shader_parameter/transparency_amount = 0.0
+shader_parameter/object_color = Color(1, 0.788235, 0.152941, 1)
+shader_parameter/emission_color = Color(0.924291, 0.272008, 0, 1)
+shader_parameter/emission_strength = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.443137)
+
+[node name="SegmentGroup" type="Node3D" node_paths=PackedStringArray("segments")]
+script = ExtResource("1_glqxw")
+segments = [NodePath("1"), NodePath("2"), NodePath("3"), NodePath("4"), NodePath("5")]
+indication_sensitivity = SubResource("Curve_a202f")
+
+[node name="1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_hp6x6")
+surface_material_override/0 = SubResource("ShaderMaterial_noarx")
+
+[node name="2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+mesh = SubResource("BoxMesh_3tkgg")
+surface_material_override/0 = SubResource("ShaderMaterial_r3fl7")
+
+[node name="3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("BoxMesh_l6ohk")
+surface_material_override/0 = SubResource("ShaderMaterial_i5arm")
+
+[node name="4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+mesh = SubResource("BoxMesh_a202f")
+surface_material_override/0 = SubResource("ShaderMaterial_jsk3o")
+
+[node name="5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("BoxMesh_oudfo")
+surface_material_override/0 = SubResource("ShaderMaterial_6iypd")
+
+[node name="shadow" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_hp6x6")
+
+[node name="shadow2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_3tkgg")
+
+[node name="shadow3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_l6ohk")
+
+[node name="shadow4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_a202f")
+
+[node name="shadow5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_oudfo")

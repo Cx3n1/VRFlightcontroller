@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://b727qsjpf5eu7"]
+
+[ext_resource type="Script" uid="uid://byjpljp4rptvi" path="res://2d_mvoement_indicator.gd" id="1_08k1j"]
+[ext_resource type="PackedScene" uid="uid://bcu564qkmq6es" path="res://SegmentGroup.tscn" id="2_dpmxv"]
+
+[node name="2dMvoementIndicator" type="Node3D"]
+script = ExtResource("1_08k1j")
+
+[node name="left" parent="." instance=ExtResource("2_dpmxv")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.03, 0, 0)
+
+[node name="up" parent="." instance=ExtResource("2_dpmxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="right" parent="." instance=ExtResource("2_dpmxv")]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0.03, 0, 0)
+
+[node name="down" parent="." instance=ExtResource("2_dpmxv")]
+transform = Transform3D(-1, 8.74227e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, -0.03, 0)
