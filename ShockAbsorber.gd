@@ -4,93 +4,105 @@ class_name ShockAbsorber extends Node3D
 @export var landing_ray : RayCast3D
 
 @export var shock_absorber_length : float = 1
+@export var shock_absorber_collapse_length : float = 0.02
 @export var shock_rest_length : float = 0.5
-@export var shock_absorber_collapse_length : float = 0.1
-@export var max_shock_absorbtion_force : float = 50
-@export var shock_absorbtion_curve : Curve
+@export var damping_force : float = 30
+@export var spring_force : float = 30
+@export var cutoff_angle : float = 30 ## angle after which we cuttoff forces
 
-@export var spring_coeff : float = 0.5
+@export var debug_lines : bool = false
 
-var w : float
-var v0 : float
-var x0 : float #distance from rest length
-
-
-
-func _input(event):
-	if event.is_action_pressed("ui_accept"):
-		Engine.time_scale = 3
-	
-	if event.is_action_released("ui_accept"):
-		Engine.time_scale = 1
+# optimizing object creation
+var _first_enter = true
+var _prev_position
+var _ray_position
+var _collision_point_to_body
+var _ray_normal
+var _corrected_point
+var _delta_from_previous
+var _delta_from_rest
+var _damping_force
+var _equalizing_force
 
 
 func _ready():
 	landing_ray.target_position = Vector3(0, -shock_absorber_length, 0)
 
-var first_enter = true
+func _process(delta):
+	if !debug_lines || _corrected_point == null:
+		return
+	
+	DebugDraw3D.draw_line(_ray_position, _corrected_point, Color.BLUE)
+	DebugDraw3D.draw_line(main_body.position, main_body.position + _damping_force, Color.YELLOW)
+	DebugDraw3D.draw_line(main_body.position, main_body.position + _equalizing_force, Color.RED)
+	
 
-var prev_position
+func get_input_direction() -> Vector2:
+	var dir := Vector2.ZERO
+
+	dir.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+	dir.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+
+	if dir != Vector2.ZERO:
+		dir = dir.normalized()
+	
+	return dir
 
 func _physics_process(delta):
+	var input = get_input_direction()
+	var input_force = Vector3(input.x, input.y, 0)*100*delta
 	if !landing_ray.is_colliding():
-		v0 = 0
-		x0 = 0
-		first_enter = true
+		_reset_state()
+		main_body.apply_central_force(input_force)
 		return
 	
-	w = sqrt(spring_coeff/main_body.mass)
+	_ray_position = landing_ray.global_position
 	
-	var collision_point = landing_ray.get_collision_point()
+	# correct collision point
+	_ray_normal = landing_ray.to_global(Vector3.DOWN) - _ray_position
+	_corrected_point = _ray_normal.dot(landing_ray.get_collision_point() - _ray_position)*_ray_normal + _ray_position
 	
-	var collision_point_to_body = landing_ray.global_position - collision_point
+	_collision_point_to_body = _ray_position - _corrected_point
 	
-	var point_to_body_normal = collision_point_to_body.normalized()
-	
-	if first_enter:
-		first_enter = false
-		prev_position = collision_point_to_body
+	if _first_enter:
+		_first_enter = false
+		_prev_position = _collision_point_to_body
 		return
 	
-	var current_distance = (prev_position - collision_point_to_body).length()
+	if _collision_point_to_body.angle_to(landing_ray.get_collision_normal()) > deg_to_rad(cutoff_angle):
+		# cut off
+		_reset_state()
+		return
 	
-	var damping_force = point_to_body_normal*current_distance*500
+	#if _collision_point_to_body.length() < shock_absorber_collapse_length:
+		#print(_collision_point_to_body.length())
+		#print(_collision_point_to_body)
+		## collapsed
+		#_first_enter = true
+		#return
 	
-	prev_position = collision_point_to_body
+	_delta_from_previous = _prev_position - _collision_point_to_body
+	_delta_from_rest     = (shock_rest_length - _collision_point_to_body.length())*_collision_point_to_body.normalized()
 	
+	_equalizing_force = _delta_from_rest*spring_force
+	_damping_force    = _delta_from_previous*damping_force
 	
-	var collision_length = shock_absorber_length - collision_point_to_body.length()
+	_prev_position = _collision_point_to_body
 	
-	v0 = main_body.linear_velocity.dot(point_to_body_normal)
-	x0 = shock_rest_length - collision_point_to_body.length()
-	
-	var equalizing_force = x0*point_to_body_normal*5
-	
-	print(collision_point_to_body.length())
-	print("force: ", equalizing_force + damping_force)
-	print("eq_force: ", equalizing_force)
-	print("damp_force: ", damping_force)
-	#
-	#print("x0: ", x0)
-	#print("v0: ", v0)
-	#print("w: ", w)
-	#
-	#var accel = w*(w*((w*x0 + v0)*delta - x0) - 2*v0)*exp(-w*delta)
-	#var final = accel*main_body.mass
-	#print("accel: ", final)
-	#
-	main_body.apply_central_impulse(equalizing_force + damping_force)#point_to_body_normal*final)
-	
-	#var ratio = collision_length/shock_absorber_length
-	#
-	#var sample = shock_absorbtion_curve.sample(ratio)
-	#
-	#
-	#main_body.apply_central_force(collision_point_to_body.normalized()*(sample*max_shock_absorbtion_force))
-	#
-	#print("collision_point: ", collision_point)
-	#print("collision_point_to_body: ", collision_point_to_body)
-	#print("collision_length: ", collision_length)
-	#print("ratio: ", ratio)
-	#print("sample: ", sample)
-	
+	main_body.apply_central_force((_equalizing_force + _damping_force) + input_force)
+
+func _reset_state():
+	_first_enter = true
+	_equalizing_force = Vector3.ZERO
+	_damping_force = Vector3.ZERO
+
+func _on_damping_strength_value_changed(value):
+	damping_force = value
+
+
+func _on_spring_strength_value_changed(value):
+	spring_force = value
+
+
+func _on_gravity_scale_value_changed(value):
+	main_body.gravity_scale = value

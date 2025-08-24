@@ -1,17 +1,33 @@
-[gd_scene load_steps=6 format=3 uid="uid://doltwdcwe48sp"]
+[gd_scene load_steps=14 format=3 uid="uid://doltwdcwe48sp"]
 
-[ext_resource type="Script" uid="uid://cplp8y4bjxald" path="res://ShockAbsorber.gd" id="1_v5bsx"]
+[ext_resource type="PackedScene" uid="uid://d4kpjvia8hly0" path="res://ShockAbsorber/ShockAbsorberNode.tscn" id="1_aej6o"]
+[ext_resource type="Texture2D" uid="uid://codd54wiihj3m" path="res://PrototypeTextures/Orange/texture_02.png" id="2_5aldc"]
+[ext_resource type="Script" uid="uid://ckp6rm86s3mps" path="res://Slider.gd" id="2_bseuf"]
+[ext_resource type="Texture2D" uid="uid://dlvp30d34qwbb" path="res://PrototypeTextures/Dark/texture_08.png" id="4_aej6o"]
+[ext_resource type="Texture2D" uid="uid://df4mx5p3ifhms" path="res://PrototypeTextures/Light/texture_06.png" id="5_eeomt"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_bseuf"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5bsx"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_f8nk7"]
-height = 0.562378
+[sub_resource type="SphereShape3D" id="SphereShape3D_eeomt"]
 
-[sub_resource type="Curve" id="Curve_v5bsx"]
-_data = [Vector2(0, 0), 0.0, 1.01501, 0, 0, Vector2(1, 1), 1.02629, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eeomt"]
+albedo_texture = ExtResource("2_5aldc")
+uv1_scale = Vector3(3, 3, 3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_02hga"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_02hga"]
+albedo_texture = ExtResource("4_aej6o")
+uv1_scale = Vector3(15, 15, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vq11b"]
+size = Vector2(200, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxx0k"]
+albedo_texture = ExtResource("5_eeomt")
+uv1_scale = Vector3(15, 15, 15)
 
 [node name="ShockAbsorberTest" type="Node3D"]
 
@@ -21,28 +37,145 @@ point_count = 2
 shape = SubResource("WorldBoundaryShape3D_bseuf")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.555434, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06688, 0)
 collision_layer = 3
 collision_mask = 3
-mass = 10.0
 physics_material_override = SubResource("PhysicsMaterial_v5bsx")
-gravity_scale = -0.5
+angular_damp = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
-shape = SubResource("CylinderShape3D_f8nk7")
+shape = SubResource("SphereShape3D_eeomt")
 
-[node name="Node3D" type="Node3D" parent="RigidBody3D" node_paths=PackedStringArray("main_body", "landing_ray")]
-script = ExtResource("1_v5bsx")
-main_body = NodePath("..")
-landing_ray = NodePath("../RayCast3D")
-shock_absorbtion_curve = SubResource("Curve_v5bsx")
+[node name="ShockAbsorberNode" parent="RigidBody3D" instance=ExtResource("1_aej6o")]
 
 [node name="RayCast3D" type="RayCast3D" parent="RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.269204, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.482214, 0)
 hit_back_faces = false
 collide_with_areas = true
 
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.05423)
+remote_path = NodePath("../../Camera3D")
+update_rotation = false
+update_scale = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+visible = false
+material_override = SubResource("StandardMaterial3D_eeomt")
+mesh = SubResource("SphereMesh_02hga")
+
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03387, 3.67135)
-projection = 1
-size = 3.22795
+transform = Transform3D(1, 0, 0, 0, 0.996204, 0.0870514, 0, -0.0870514, 0.996204, 0, 1.06688, 4.05423)
+size = 3.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DampingStrength" type="HSlider" parent="CanvasLayer" node_paths=PackedStringArray("label")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -618.0
+offset_top = -250.9
+offset_bottom = -100.9
+grow_horizontal = 0
+grow_vertical = 0
+max_value = 1000.0
+script = ExtResource("2_bseuf")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="CanvasLayer/DampingStrength"]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 45.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/DampingStrength"]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -5.09497
+offset_right = -4.0
+offset_bottom = 39.905
+text = "Damping"
+
+[node name="SpringStrength" type="HSlider" parent="CanvasLayer" node_paths=PackedStringArray("label")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -618.0
+offset_top = -150.0
+grow_horizontal = 0
+grow_vertical = 0
+max_value = 1000.0
+script = ExtResource("2_bseuf")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="CanvasLayer/SpringStrength"]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 45.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/SpringStrength"]
+layout_mode = 0
+offset_left = -109.0
+offset_top = -2.0
+offset_right = 7.0
+offset_bottom = 21.0
+text = "spring str"
+
+[node name="GravityScale" type="HSlider" parent="CanvasLayer" node_paths=PackedStringArray("label")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -618.0
+offset_top = -371.0
+offset_bottom = -221.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("2_bseuf")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="CanvasLayer/GravityScale"]
+layout_mode = 0
+offset_right = 108.0
+offset_bottom = 45.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/GravityScale"]
+layout_mode = 0
+offset_left = -112.0
+offset_top = -5.09497
+offset_right = -4.0
+offset_bottom = 39.905
+text = "GravityScale"
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.0
+offset_top = 154.0
+offset_right = 103.0
+offset_bottom = 257.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+text = "120 HZ"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, -1.21598)
+material_override = SubResource("StandardMaterial3D_02hga")
+mesh = SubResource("PlaneMesh_vq11b")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_bxx0k")
+mesh = SubResource("PlaneMesh_vq11b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.900687, -0.242872, 0.360246, -0.163848, 0.578062, 0.799374, -0.40239, -0.779011, 0.480858, 0, 10.3279, 14.6056)
+
+[connection signal="value_changed" from="CanvasLayer/DampingStrength" to="CanvasLayer/DampingStrength" method="_on_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/SpringStrength" to="CanvasLayer/SpringStrength" method="_on_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/GravityScale" to="CanvasLayer/GravityScale" method="_on_value_changed"]

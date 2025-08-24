@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dqicvju22efj7"]
+[gd_scene load_steps=20 format=3 uid="uid://dqicvju22efj7"]
 
 [ext_resource type="Script" uid="uid://bmpkb8mi1itss" path="res://CharacterController.gd" id="1_tdg3f"]
 [ext_resource type="PackedScene" uid="uid://bbvciliw3xnf6" path="res://black_out.tscn" id="2_5ncpa"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bjwaj228fn7yb" path="res://PawMesh.tscn" id="5_hp6x6"]
 [ext_resource type="Texture2D" uid="uid://bhsv170dkcil3" path="res://PrototypeTextures/Green/texture_01.png" id="6_3tkgg"]
 [ext_resource type="PackedScene" uid="uid://c5owtokxbqx30" path="res://NavBall.tscn" id="9_wi0c6"]
+[ext_resource type="PackedScene" uid="uid://d4kpjvia8hly0" path="res://ShockAbsorber/ShockAbsorberNode.tscn" id="10_hp6x6"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pio1w"]
 absorbent = true
@@ -63,7 +64,7 @@ thrusted_sound = NodePath("Thruster")
 rotation_sound = NodePath("AudioStreamPlayer3D")
 blackout = NodePath("BlackOut")
 speed_indicator = NodePath("2dMvoementIndicator")
-landing_ray = NodePath("RayCast3D")
+landing_ray = NodePath("")
 shock_absorbtion_curve = SubResource("Curve_wi0c6")
 
 [node name="BlackOut" parent="." instance=ExtResource("2_5ncpa")]
@@ -189,9 +190,6 @@ text = "SPD"
 [node name="NavBall" parent="." instance=ExtResource("9_wi0c6")]
 transform = Transform3D(1.00022, 0, 0, 0, 0.830886, 0.556839, 0, -0.556839, 0.830886, 0.00634312, -0.834567, -0.703236)
 
-[node name="RayCast3D" type="RayCast3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.94727, 0)
-target_position = Vector3(0, -3, 0)
-hit_back_faces = false
-collide_with_areas = true
-debug_shape_custom_color = Color(1, 0, 0, 1)
+[node name="ShockAbsorberNode" parent="." node_paths=PackedStringArray("main_body") instance=ExtResource("10_hp6x6")]
+transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, -1.71195, 0)
+main_body = NodePath("..")
