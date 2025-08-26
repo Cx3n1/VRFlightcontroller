@@ -23,11 +23,11 @@ class_name CharacterController extends RigidBody3D
 
 @export var speed_indicator : SheerIndicator
 
-@export var landing_ray : RayCast3D
-@export var shock_absorber_length : float = 1
-@export var shock_absorber_break_length : float = 0.1
-@export var max_shock_absorbtion_force : float = 1000
-@export var shock_absorbtion_curve : Curve
+@export var shock_absorber1 : ShockAbsorber
+@export var shock_absorber2 : ShockAbsorber
+@export var shock_absorber3 : ShockAbsorber
+@export var shock_absorber4 : ShockAbsorber
+
 
 var right
 var up
@@ -37,6 +37,8 @@ var _one_handed_control : bool = false
 
 
 var inpt : Vector2
+
+
 
 func _ready():
 	#leftController.input_vector2_changed.connect(_on_left_joystick_axis_changed)
@@ -85,11 +87,6 @@ func _physics_process(delta):
 
 	set_audio_volume(thrusted_sound, sample)
 
-	#speed_indicator.indicate_speed(speed_curve.sample(right_input.length()))
-
-	#apply_central_impulse(_convert_to_local(move_force))
-	
-	#rotate_node_camera_aligned(self, camera, inpt, 1, delta)
 	var angular_speed = get_rotation_torque(self, rotation_delta, delta)
 
 	set_audio_volume(rotation_sound, angular_speed.length()/rotation_speed)
@@ -101,80 +98,13 @@ func _physics_process(delta):
 		_cur_iter = 0
 		speed_indicator.indicate_speed(sample*(map_on_local_basis(right_input.normalized())))
 	
+	shock_absorber1.turn_off = move_force.y > 0.1
+	shock_absorber2.turn_off = move_force.y > 0.1
+	shock_absorber3.turn_off = move_force.y > 0.1
+	shock_absorber4.turn_off = move_force.y > 0.1
+	
 	apply_central_impulse(_convert_to_local(move_force))
-	
-	#var force = Vector3.ZERO
-	## apply landing force
-	#if landing_ray.is_colliding():
-		#print("colliding")
-	#
-		#var collision_point = landing_ray.get_collision_point()
-	#
-		#var landing_delta_vector = self.global_position - collision_point
-		#var compressed_length: float = landing_delta_vector.length()
-		#
-		#print("landing length: " + str(compressed_length))
-	#
-		#if compressed_length > shock_absorber_break_length && compressed_length < shock_absorber_length:
-			#var ratio : float = compressed_length/shock_absorber_length
-			#print("ratio: " + str(ratio))
-			#print("multiplier: " + str(shock_absorbtion_curve.sample(ratio) * max_shock_absorbtion_force))
-	#
-			#force = landing_delta_vector.normalized() * (shock_absorbtion_curve.sample(ratio) * max_shock_absorbtion_force)
-	#
-	##apply_central_impulse(force)
-		#print("force: " + str(force))
-	
-	
-	#var velocity = compute_impulse(0.5, 0.2, 0.2, delta, (landing_delta_vector.length() - landing_distance)/2, 0.01)
-	
-	#apply_central_force(velocity*landing_delta_vector.normalized())
 
-func compute_impulse(mass: float, spring_constant: float, damping_coefficient: float, time_step: float, initial_position: float, target_position: float) -> float:
-	var omega = sqrt(spring_constant / mass)
-	var zeta = damping_coefficient / (2.0 * sqrt(mass * spring_constant))
-	var a: float
-	var b: float
-
-	const eps = 1e-5
-	if zeta > 1.0 + eps:
-		# Overdamped
-		var za = -omega * zeta
-		var zb = omega * sqrt(zeta * zeta - 1.0)
-		var z1 = za - zb
-		var z2 = za + zb
-		var e1 = exp(z1 * time_step)
-		var e2 = exp(z2 * time_step)
-		var inv2zb = 1.0 / (2.0 * zb)
-		var e1_2zb = e1 * inv2zb
-		var e2_2zb = e2 * inv2zb
-		a = e1_2zb * z2 - z2 * e2_2zb + e2
-		b = -e1_2zb + e2_2zb
-	elif zeta < 1.0 - eps:
-		# Underdamped
-		var omega_zeta = omega * zeta
-		var alpha = omega * sqrt(1.0 - zeta * zeta)
-		var exp_term = exp(-omega_zeta * time_step)
-		var cos_t = cos(alpha * time_step)
-		var sin_t = sin(alpha * time_step)
-		var inv_alpha = 1.0 / alpha
-		var exp_sin = exp_term * sin_t
-		var exp_cos = exp_term * cos_t
-		var exp_omz_sin = exp_term * omega_zeta * sin_t * inv_alpha
-		a = exp_cos + exp_omz_sin
-		b = exp_sin * inv_alpha
-	else:
-		# Critically damped
-		var exp_term = exp(-omega * time_step)
-		var t_exp = time_step * exp_term
-		var t_exp_freq = t_exp * omega
-		a = t_exp_freq + exp_term
-		b = t_exp
-
-	# Solve for initial velocity v0
-	var v0 = (target_position - a * initial_position) / b
-	# Impulse J = mass * v0
-	return mass * v0
 
 func map_on_local_basis(vector : Vector3):
 	return (self.basis.x*vector)*self.basis.x + (self.basis.y*vector)*self.basis.y + (self.basis.z*vector)*self.basis.z

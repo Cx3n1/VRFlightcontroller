@@ -2,11 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cplp8y4bjxald" path="res://ShockAbsorber.gd" id="1_eddgs"]
 
-[node name="ShockAbsorberNode" type="Node3D" node_paths=PackedStringArray("landing_ray")]
+[node name="ShockAbsorberNode" type="Node3D"]
 script = ExtResource("1_eddgs")
-landing_ray = NodePath("RayCast3D")
 shock_absorber_collapse_length = 0.05
-
-[node name="RayCast3D" type="RayCast3D" parent="."]
-hit_back_faces = false
-collide_with_areas = true
+debug_lines = true
