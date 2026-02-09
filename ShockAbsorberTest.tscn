@@ -16,7 +16,7 @@
 albedo_texture = ExtResource("2_5aldc")
 uv1_scale = Vector3(3, 3, 3)
 
-[sub_resource type="SphereMesh" id="SphereMesh_02hga"]
+[sub_resource type="BoxMesh" id="BoxMesh_aej6o"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_02hga"]
 albedo_texture = ExtResource("4_aej6o")
@@ -40,9 +40,11 @@ shape = SubResource("WorldBoundaryShape3D_bseuf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06688, 0)
 collision_layer = 3
 collision_mask = 3
+mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_v5bsx")
-angular_damp = 1.0
-constant_torque = Vector3(0, 5, 0)
+center_of_mass_mode = 1
+linear_damp = 1.0
+angular_damp = 100.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("SphereShape3D_eeomt")
@@ -50,8 +52,9 @@ shape = SubResource("SphereShape3D_eeomt")
 [node name="ShockAbsorberNode" parent="RigidBody3D" node_paths=PackedStringArray("main_body", "landing_rays") instance=ExtResource("1_aej6o")]
 transform = Transform3D(0.962488, -0.271323, 0, 0.271323, 0.962488, 0, 0, 0, 1, 0.1, -0.501, 0)
 main_body = NodePath("..")
-landing_rays = [NodePath("../RayCast3D"), NodePath("../RayCast3D2"), NodePath("../RayCast3D3"), NodePath("../RayCast3D4")]
-spring_force = 50.0
+landing_rays = [NodePath("../ZAxis1"), NodePath("../ZAxis2"), NodePath("../XAxis1"), NodePath("../XAxis2")]
+damping_force = 20.0
+spring_force = 10.0
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.05423)
@@ -60,19 +63,19 @@ update_scale = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
 material_override = SubResource("StandardMaterial3D_eeomt")
-mesh = SubResource("SphereMesh_02hga")
+mesh = SubResource("BoxMesh_aej6o")
 
-[node name="RayCast3D" type="RayCast3D" parent="RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, -0.502, 0.1)
+[node name="ZAxis1" type="RayCast3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, -0.502, 0.5)
 
-[node name="RayCast3D2" type="RayCast3D" parent="RigidBody3D"]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 0, -0.502, -0.1)
+[node name="ZAxis2" type="RayCast3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 0, -0.502, -0.5)
 
-[node name="RayCast3D3" type="RayCast3D" parent="RigidBody3D"]
-transform = Transform3D(0.996195, -0.0871557, 0, 0.0871557, 0.996195, 0, 0, 0, 1, 0.1, -0.502, 0)
+[node name="XAxis1" type="RayCast3D" parent="RigidBody3D"]
+transform = Transform3D(0.996195, -0.0871557, 0, 0.0871557, 0.996195, 0, 0, 0, 1, 0.5, -0.502, 0)
 
-[node name="RayCast3D4" type="RayCast3D" parent="RigidBody3D"]
-transform = Transform3D(0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0, 0, 1, -0.1, -0.502, 0)
+[node name="XAxis2" type="RayCast3D" parent="RigidBody3D"]
+transform = Transform3D(0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0, 0, 1, -0.5, -0.502, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.996204, 0.0870514, 0, -0.0870514, 0.996204, 0, 1.06688, 4.05423)

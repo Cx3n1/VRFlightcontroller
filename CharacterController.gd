@@ -10,7 +10,7 @@ class_name CharacterController extends RigidBody3D
 
 @export var xr_origin : XROrigin3D
 
-@export var leftController : GripController
+#@export var leftController : GripController
 @export var rightController : GripController
 
 @export var speedLabel : Label3D
@@ -19,14 +19,11 @@ class_name CharacterController extends RigidBody3D
 @export var thrusted_sound : AudioStreamPlayer3D
 @export var rotation_sound : AudioStreamPlayer3D
 
-@export var blackout : Blackout
+#@export var blackout : Blackout
 
 @export var speed_indicator : SheerIndicator
 
 @export var shock_absorber1 : ShockAbsorber
-@export var shock_absorber2 : ShockAbsorber
-@export var shock_absorber3 : ShockAbsorber
-@export var shock_absorber4 : ShockAbsorber
 
 
 var right
@@ -55,11 +52,11 @@ func _on_button_pressed(name : String):
 func _process(delta):
 	_update_speed_label()
 	# if camera moves away from xr origin 1 meter we dim the view
-	var location_offset = (xr_origin.global_position - camera.global_position).length()
-	if  location_offset > 0.5:
-		blackout.fade = clamp((location_offset - 0.1) / 0.1, 0.0, 1.0)
-	else:
-		blackout.fade = 0.0
+	#var location_offset = (xr_origin.global_position - camera.global_position).length()
+	#if  location_offset > 0.5:
+		#blackout.fade = clamp((location_offset - 0.1) / 0.1, 0.0, 1.0)
+	#else:
+		#blackout.fade = 0.0
 
 
 func _update_speed_label():
@@ -81,7 +78,7 @@ func _physics_process(delta):
 	var move_force : Vector3 = right_input.normalized() * (sample * max_force * delta)
 	
 	
-	var rotation_delta : Quaternion = leftController.calc_rotation(delta)
+	var rotation_delta : Quaternion #= leftController.calc_rotation(delta)
 	if _one_handed_control:
 		rotation_delta = rightController.calc_rotation(delta)
 
@@ -97,11 +94,6 @@ func _physics_process(delta):
 	if _cur_iter >= every_iter:
 		_cur_iter = 0
 		speed_indicator.indicate_speed(sample*(map_on_local_basis(right_input.normalized())))
-	
-	shock_absorber1.turn_off = move_force.y > 0.1
-	shock_absorber2.turn_off = move_force.y > 0.1
-	shock_absorber3.turn_off = move_force.y > 0.1
-	shock_absorber4.turn_off = move_force.y > 0.1
 	
 	apply_central_impulse(_convert_to_local(move_force))
 

@@ -1,7 +1,6 @@
-[gd_scene load_steps=20 format=3 uid="uid://dqicvju22efj7"]
+[gd_scene load_steps=19 format=3 uid="uid://dqicvju22efj7"]
 
 [ext_resource type="Script" uid="uid://bmpkb8mi1itss" path="res://CharacterController.gd" id="1_tdg3f"]
-[ext_resource type="PackedScene" uid="uid://bbvciliw3xnf6" path="res://black_out.tscn" id="2_5ncpa"]
 [ext_resource type="AudioStream" uid="uid://dsbfbujosjvyk" path="res://thrusterFire_000.ogg" id="2_dtqjt"]
 [ext_resource type="ArrayMesh" uid="uid://kqdn2uw884mg" path="res://Spacecraft_v1.obj" id="3_5ncpa"]
 [ext_resource type="Script" uid="uid://d3e7sw4t17tsm" path="res://right_hand.gd" id="4_wi0c6"]
@@ -25,12 +24,6 @@ point_count = 2
 [sub_resource type="BoxShape3D" id="BoxShape3D_lvv5b"]
 size = Vector3(3.48889, 1.66567, 4.1239)
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_yk4ec"]
-radius = 0.0758265
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_tnpyo"]
-radius = 0.0697926
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvv5b"]
 albedo_texture = ExtResource("6_3tkgg")
 emission_enabled = true
@@ -40,10 +33,16 @@ emission = Color(0, 1, 0, 1)
 radius = 0.03
 height = 0.06
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_yk4ec"]
+radius = 0.0758265
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tnpyo"]
+radius = 0.0697926
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_hp6x6"]
 viewport_path = NodePath("CanvasLayer/SubViewport")
 
-[node name="RigidBody3D" type="RigidBody3D" node_paths=PackedStringArray("camera", "xr_origin", "leftController", "rightController", "speedLabel", "thrusted_sound", "rotation_sound", "blackout", "speed_indicator", "shock_absorber1", "shock_absorber2", "shock_absorber3", "shock_absorber4")]
+[node name="RigidBody3D" type="RigidBody3D" node_paths=PackedStringArray("camera", "xr_origin", "rightController", "speedLabel", "thrusted_sound", "speed_indicator", "shock_absorber1")]
 transform = Transform3D(0.99978, 0, 0, 0, 0.99978, 0, 0, 0, 0.99978, 0, 0, 0)
 mass = 5.0
 physics_material_override = SubResource("PhysicsMaterial_pio1w")
@@ -56,19 +55,11 @@ rotation_speed = 100.0
 rotation_curve = SubResource("Curve_5ncpa")
 camera = NodePath("XROrigin3D/XRCamera3D")
 xr_origin = NodePath("XROrigin3D")
-leftController = NodePath("XROrigin3D/LeftHand")
 rightController = NodePath("XROrigin3D/RightHand")
 speedLabel = NodePath("SpeedLabel")
 thrusted_sound = NodePath("Thruster")
-rotation_sound = NodePath("AudioStreamPlayer3D")
-blackout = NodePath("BlackOut")
-speed_indicator = NodePath("2dMvoementIndicator")
+speed_indicator = NodePath("Indicator")
 shock_absorber1 = NodePath("ShockAbsorberNode")
-shock_absorber2 = NodePath("ShockAbsorberNode2")
-shock_absorber3 = NodePath("ShockAbsorberNode3")
-shock_absorber4 = NodePath("ShockAbsorberNode4")
-
-[node name="BlackOut" parent="." instance=ExtResource("2_5ncpa")]
 
 [node name="Thruster" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(-1.0002, 0, -0.00565618, 0, 1.00022, 0, 0.00565618, 0, -1.0002, -0.0408636, -0.696098, 3.65848)
@@ -81,12 +72,6 @@ emission_angle_enabled = true
 emission_angle_degrees = 61.0
 parameters/looping = true
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, 0, 1.46482)
-volume_db = -15.0
-autoplay = true
-emission_angle_degrees = 52.0
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.999974, -0.00727797, 0, 0.00727797, 0.999974, 0.0286255, -0.571376, 1.56334)
 shape = SubResource("BoxShape3D_lvv5b")
@@ -95,28 +80,21 @@ shape = SubResource("BoxShape3D_lvv5b")
 transform = Transform3D(-3, 0, -4.52987e-07, 0, 3, 0, 4.52987e-07, 0, -3, 0, -1.71442, -0.157861)
 mesh = ExtResource("3_5ncpa")
 
-[node name="2dMvoementIndicator" parent="." instance=ExtResource("5_5ncpa")]
+[node name="Indicator" parent="." instance=ExtResource("5_5ncpa")]
 transform = Transform3D(0.892068, -0.168429, 0.419341, 0.0248049, 0.944798, 0.326712, -0.451221, -0.281047, 0.847002, -0.318632, -0.719879, -0.82446)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.65, 2.19356)
+material_overlay = SubResource("StandardMaterial3D_lvv5b")
+mesh = SubResource("SphereMesh_nq3xc")
+skeleton = NodePath("../XROrigin3D/RightHand")
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
 
-[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
-transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, 0, 0)
-fov = 90.0
-
-[node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D"]
-transform = Transform3D(0.99978, 0, 0, 0, 0.99978, 0, 0, 0, 0.99978, 0, -0.0125508, -0.0161996)
-current = true
-
-[node name="LeftHand" type="XRController3D" parent="XROrigin3D" node_paths=PackedStringArray("paw", "grab_area", "collision_area", "indicator")]
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.85, -0.5)
 tracker = &"left_hand"
-script = ExtResource("4_wi0c6")
-paw = NodePath("Paw")
-grab_area = NodePath("HandGrabArea")
-collision_area = NodePath("HandCollider")
-indicator = NodePath("MeshInstance3D2")
 
 [node name="Paw" parent="XROrigin3D/LeftHand" instance=ExtResource("5_hp6x6")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0259627, 0, 0.0309587)
@@ -152,7 +130,7 @@ grab_area = NodePath("HandGrabArea")
 collision_area = NodePath("HandCollider")
 max_distance = 0.5
 displacement_refresh_rate = 30
-indicator = NodePath("../MeshInstance3D")
+indicator = NodePath("../../MeshInstance3D")
 
 [node name="Paw" parent="XROrigin3D/RightHand" instance=ExtResource("5_hp6x6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0323008)
@@ -177,11 +155,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0199721, 0, 0)
 shape = SubResource("SphereShape3D_yk4ec")
 debug_color = Color(0.718915, 0, 0.18174, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
-material_overlay = SubResource("StandardMaterial3D_lvv5b")
-mesh = SubResource("SphereMesh_nq3xc")
-skeleton = NodePath("../RightHand")
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1.00022, 0, 0, 0, 1.00022, 0, 0, 0, 1.00022, 0, 0, 0)
+fov = 90.0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="XROrigin3D/XRCamera3D"]
+transform = Transform3D(0.99978, 0, 0, 0, 0.99978, 0, 0, 0, 0.99978, 0, -0.0125508, -0.0161996)
+current = true
 
 [node name="SpeedLabel" type="Label3D" parent="."]
 transform = Transform3D(0.915361, 0.139675, -0.377632, 0, 0.937901, 0.346903, 0.402635, -0.317541, 0.858518, 0.277662, -0.744416, -0.837455)
@@ -191,29 +171,33 @@ text = "SPD"
 [node name="NavBall" parent="." instance=ExtResource("9_wi0c6")]
 transform = Transform3D(1.00022, 0, 0, 0, 0.830886, 0.556839, 0, -0.556839, 0.830886, 0.00634312, -0.834567, -0.703236)
 
-[node name="ShockAbsorberNode" parent="." node_paths=PackedStringArray("main_body") instance=ExtResource("10_hp6x6")]
-transform = Transform3D(0.996414, 0.0871749, 0, -0.0868432, 0.992622, -0.0871749, -0.00759779, 0.0868432, 0.996414, -1, -1.664, 0)
-main_body = NodePath("..")
-damping_force = 60.0
-spring_force = 100.0
+[node name="TopLeft" type="RayCast3D" parent="."]
+transform = Transform3D(0.996414, 0.0871749, 0, -0.0868432, 0.992622, -0.0871749, -0.00759779, 0.0868432, 0.996414, -1, -1.43062, 0)
 
-[node name="ShockAbsorberNode2" parent="." node_paths=PackedStringArray("main_body") instance=ExtResource("10_hp6x6")]
-transform = Transform3D(0.996414, -0.0871749, 0, 0.0868432, 0.992622, -0.0871749, 0.00759779, 0.0868432, 0.996414, 1, -1.664, 0)
-main_body = NodePath("..")
-damping_force = 60.0
-spring_force = 100.0
+[node name="TopRight" type="RayCast3D" parent="."]
+transform = Transform3D(0.996414, -0.0871749, 0, 0.0868432, 0.992622, -0.0871749, 0.00759779, 0.0868432, 0.996414, 1, -1.43062, 0)
 
-[node name="ShockAbsorberNode3" parent="." node_paths=PackedStringArray("main_body") instance=ExtResource("10_hp6x6")]
-transform = Transform3D(0.996414, -0.0871749, 0, 0.0868432, 0.992622, 0.0871749, -0.00759779, -0.0868432, 0.996414, 1, -1.664, 2.76062)
-main_body = NodePath("..")
-damping_force = 60.0
-spring_force = 100.0
+[node name="BottomRight" type="RayCast3D" parent="."]
+transform = Transform3D(0.996414, -0.0871749, 0, 0.0868432, 0.992622, 0.0871749, -0.00759779, -0.0868432, 0.996414, 1, -1.43062, 2.76062)
 
-[node name="ShockAbsorberNode4" parent="." node_paths=PackedStringArray("main_body") instance=ExtResource("10_hp6x6")]
-transform = Transform3D(0.996414, 0.0871749, 0, -0.0868432, 0.992622, 0.0871749, 0.00759779, -0.0868432, 0.996414, -1, -1.664, 2.761)
+[node name="BottomLeft" type="RayCast3D" parent="."]
+transform = Transform3D(0.996414, 0.0871749, 0, -0.0868432, 0.992622, 0.0871749, 0.00759779, -0.0868432, 0.996414, -1, -1.43062, 2.761)
+
+[node name="ShockAbsorberNode" parent="." node_paths=PackedStringArray("main_body", "landing_rays") instance=ExtResource("10_hp6x6")]
+transform = Transform3D(0.996414, 0.0871749, 0, -0.0868432, 0.992622, -0.0871749, -0.00759779, 0.0868432, 0.996414, 0, 0, 0)
 main_body = NodePath("..")
-damping_force = 60.0
-spring_force = 100.0
+landing_rays = [NodePath("../TopLeft"), NodePath("../TopRight"), NodePath("../BottomRight"), NodePath("../BottomLeft")]
+shock_rest_length = 1.0
+damping_force = 150.0
+spring_force = 300.0
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="."]
+transform = Transform3D(1.00022, 0, 0, 0, 0.993918, -0.112101, 0, 0.112101, 0.993918, 0, -2.35752, 7.94569)
+remote_path = NodePath("../CanvasLayer/SubViewport/Camera3D")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.0975631, 0.0219421, 0, -0.0219421, 0.0975631, 0, -0.525058, -1.60085)
+texture = SubResource("ViewportTexture_hp6x6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 follow_viewport_enabled = true
@@ -221,8 +205,4 @@ follow_viewport_enabled = true
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer"]
 
 [node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewport"]
-transform = Transform3D(1, 0, 0, 0, 0.979233, 0.202736, 0, -0.202736, 0.979233, 0, -0.840543, 7.58182)
-
-[node name="Sprite3D" type="Sprite3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.0975631, 0.0219421, 0, -0.0219421, 0.0975631, 0, -0.525058, -1.60085)
-texture = SubResource("ViewportTexture_hp6x6")
+transform = Transform3D(1, 0, 0, 0, 0.9937, -0.112076, 0, 0.112076, 0.9937, 0, -2.357, 7.94395)
